@@ -1,0 +1,309 @@
+{
+  "search": {
+    "hits": [
+      {
+        "id": "MONDO_0019019",
+        "name": "osteogenesis imperfecta",
+        "description": "Osteogenesis imperfecta (OI) comprises a heterogeneous group of genetic disorders characterized by increased bone fragility, low bone mass, and susceptibility to bone fractures with variable severity.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0009804",
+        "name": "osteogenesis imperfecta type 3",
+        "description": "Osteogenesis imperfecta type III is a severe type of osteogenesis imperfecta (OI), a genetic disorder characterized by increased bone fragility, low bone mass and susceptibility to bone fractures. The main signs of type III include very short stature, a triangular face, severe scoliosis, grayish sclera, and dentinogenesis imperfecta (DI).",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0800064",
+        "name": "osteogenesis imperfecta and a reduction of bone mineral density.",
+        "description": "A skeletal dysplasia characterized by osteogenesis imperfecta and decreased bone density.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0008148",
+        "name": "osteogenesis imperfecta type 4",
+        "description": "Osteogenesis imperfecta type IV is a moderate type of osteogenesis imperfecta (OI), a genetic disorder characterized by increased bone fragility, low bone mass and susceptibility to bone fractures. Patients with type IV have moderately short stature, mild to moderate scoliosis, grayish or white sclera, and dentinogenesis imperfecta (DI).",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0008147",
+        "name": "osteogenesis imperfecta type 2",
+        "description": "Osteogenesis imperfecta type II is a lethal type of osteogenesis imperfecta (OI), a genetic disorder characterized by increased bone fragility, low bone mass and susceptibility to bone fractures. Patients with type II present multiple rib and long bone fractures at birth, marked deformities, broad long bones, low density on skull X-rays, and dark sclera.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0008146",
+        "name": "osteogenesis imperfecta type 1",
+        "description": "Osteogenesis imperfecta type I is a mild type of osteogenesis imperfecta (OI), a genetic disorder characterized by increased bone fragility, low bone mass and susceptibility to bone fractures.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0100596",
+        "name": "COL1A2-related osteogenesis imperfecta",
+        "description": "Any osteogenesis imperfecta in which the cause of the disease is a variant in the COL1A2 gene.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0012591",
+        "name": "osteogenesis imperfecta type 5",
+        "description": "Osteogenesis imperfecta type V is a moderate type of osteogenesis imperfecta (OI), a genetic disorder characterized by increased bone fragility, low bone mass and susceptibility to bone fractures with variable severity. OI type V is characterized by mild to moderate short stature, dislocation of the radial head, mineralized interosseous membranes, hyperplasic callus, white sclera and no dentinogenesis imperfecta (DI).",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0017196",
+        "name": "osteogenesis imperfecta-retinopathy-seizures-intellectual disability syndrome",
+        "description": "Osteogenesis imperfecta-retinopathy-seizures-intellectual disability syndrome is characterized by osteogenesis imperfecta, wormian bones, optic atrophy, retinopathy, seizures and severe developmental delay. It has been described in two sibs born to consanguineous parents.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0009805",
+        "name": "osteogenesis imperfecta type 9",
+        "description": "Any osteogenesis imperfecta in which the cause of the disease is a mutation in the PPIB gene.",
+        "entity": "disease"
+      },
+      {
+        "id": "EFO_0022836",
+        "name": "osteogenesis imperfecta, recessive",
+        "description": "Recessive osteogenesis imperfecta is a less commonly inherited version of the disease, requiring two copies of the altered gene. Types VI through XVIII follow this pattern of inheritance.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0012581",
+        "name": "osteogenesis imperfecta type 8",
+        "description": "Any osteogenesis imperfecta in which the cause of the disease is a mutation in the P3H1 gene.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0012536",
+        "name": "osteogenesis imperfecta type 7",
+        "description": "Any osteogenesis imperfecta in which the cause of the disease is a mutation in the CRTAP gene.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0013459",
+        "name": "osteogenesis imperfecta type 10",
+        "description": "Any osteogenesis imperfecta in which the cause of the disease is a mutation in the SERPINH1 gene.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0009803",
+        "name": "congenital osteogenesis imperfecta-microcephaly-cataracts syndrome",
+        "description": "Congenital osteogenesis imperfecta-microcephaly-cataracts syndrome is characterized by multiple fractures in the prenatal period, microcephaly and bilateral cataracts. It has been described in three infants all of whom died in utero or a few hours after birth. The mode of inheritance appears to be autosomal recessive.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0044329",
+        "name": "osteogenesis imperfecta, type 18",
+        "description": "Osteogenesis imperfecta type XVIII (OI18) is characterized by congenital bowing of the long bones, wormian bones, blue sclerae, vertebral collapse, and multiple fractures in the first years of life ({1:Doyard et al., 2018}).",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0018849",
+        "name": "dentinogenesis imperfecta",
+        "description": "Dentinogenesis imperfecta (DGI) is a hereditary dentin defect characterized by abnormal dentin structure resulting in abnormal tooth development.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0017791",
+        "name": "high bone mass osteogenesis imperfecta",
+        "description": null,
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0030861",
+        "name": "osteogenesis imperfecta, type 21",
+        "description": null,
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0049223",
+        "name": "osteogenesis imperfecta, type 19",
+        "description": null,
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0030714",
+        "name": "osteogenesis imperfecta, type XXII",
+        "description": null,
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0032846",
+        "name": "osteogenesis imperfecta, type 20",
+        "description": null,
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0016470",
+        "name": "Ehlers-Danlos/osteogenesis imperfecta syndrome",
+        "description": "Ehlers-Danlos/osteogenesis imperfecta syndrome is an association of the features of Ehlers-Danlos syndrome and osteogenesis imperfecta, characterized by generalized joint hypermobility and dislocations, skin hyperextensibility and/or translucency, and easy bruising as the predominant clinical features, while being invariably associated with mild signs of osteogenesis imperfecta, including short stature, blue sclera, and osteopenia or fractures.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0957988",
+        "name": "osteogenesis imperfecta, type 23",
+        "description": null,
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0030854",
+        "name": "combined osteogenesis imperfecta and Ehlers-Danlos syndrome 1",
+        "description": null,
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0030855",
+        "name": "combined osteogenesis imperfecta and Ehlers-Danlos syndrome 2",
+        "description": null,
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0011501",
+        "name": "wormian bone-multiple fractures-dentinogenesis imperfecta-skeletal dysplasia",
+        "description": "Skeletal dysplasia with wormian bone-multiple fractures-dentinogenesis imperfecta is a skeletal disorder, reported in three patients to date, characterized clinically by multiple fractures, wormian bones of the skull, dentinogenesis imperfecta and facial dysmorphism (hypertelorism, periorbital fullness). Although the signs are very similar to osteogenesis imperfecta, characteristic cortical defects in the absence of osteopenia and collagen abnormalities are considered to be distinctive. There have been no further descriptions in the literature since 1999.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0017195",
+        "name": "Bruck syndrome",
+        "description": "Bruck syndrome is characterized by the association of osteogenesis imperfecta and congenital joint contractures.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0007683",
+        "name": "Grant syndrome",
+        "description": "Grant syndrome is a rare osteogenesis imperfecta-like disorder, described in two patients to date, characterized clinically by persistent wormian bones, blue sclera, mandibular hypoplasia, shallow glenoid fossa, and campomelia. There have been no further descriptions in the literature since 1986.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0006336",
+        "name": "ovarian endometrioid adenocarcinoma with squamous differentiation",
+        "description": "An endometrioid adenocarcinoma that arises from the ovary and exhibits squamous differentiation. The squamous cell component often has a cytologically benign appearance.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0019468",
+        "name": "T-cell prolymphocytic leukemia",
+        "description": "A slow-growing type of leukemia (blood cancer) in which too many lymphocytes are found in the bone marrow and/or blood. The T-cell is specified as the defective cell line.",
+        "entity": "disease"
+      },
+      {
+        "id": "HP_0006367",
+        "name": "Crumpled long bones",
+        "description": "An crumpled radiographic appearance of the long bones, as if the long bone had been crushed together producing irregularities. This feature is the result of multiple fractures and repeated rounds of ineffective healing, as can be seen for instance in severe forms of osteogenesis imperfecta.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0008151",
+        "name": "gnathodiaphyseal dysplasia",
+        "description": "Gnathodiaphyseal dysplasia (GDD) is a bone dysplasia characterized by bone fragility, frequent bone fractures at a young age, cemento-osseous lesions of the jaw bones, bowing of tubular bones (tibia and fibula) and diaphyseal sclerosis of long bones associated with generalized osteopenia. GD follows an autosomal dominant mode of transmission.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0005103",
+        "name": "well-differentiated liposarcoma",
+        "description": "A locally aggressive malignant neoplasm composed of mature adipocytes showing cell size variation and nuclear atypia. It is often associated with the presence of hyperchromatic multinucleated stromal cells, and varying numbers of lipoblasts. There are three histologic subtypes, sclerosing, inflammatory, and spindle cell liposarcoma. These tumors do not usually metastasize unless they undergo dedifferentiation.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0003594",
+        "name": "mixed liposarcoma",
+        "description": "A malignant neoplasm characterized by the presence of a combination of liposarcomatous morphologic subtypes: myxoid/round cell and well differentiated/dedifferentiated liposarcoma or myxoid/round cell and pleomorphic liposarcoma.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0019202",
+        "name": "myxofibrosarcoma",
+        "description": "A malignant fibroblastic neoplasm arising from the soft tissue. It is characterized by the presence of spindle-shaped cells, cellular pleomorphism, thin-walled blood vessels, fibrous septa, and myxoid stroma.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0009820",
+        "name": "osteoporosis-pseudoglioma syndrome",
+        "description": "Osteoporosis pseudoglioma syndrome is a very rare autosomal recessive disorder characterized by congenital or infancy-onset blindness and severe juvenile-onset osteoporosis and spontaneous fractures.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0044784",
+        "name": "myxoma",
+        "description": "A benign soft tissue neoplasm characterized by the presence of spindle and stellate cells, lobulated growth pattern, and myxoid stroma formation.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0002989",
+        "name": "benign fibrous histiocytoma",
+        "description": "A benign neoplasm composed of fibroblastic spindle cells in a whorled storiform pattern. It is characterized by the presence of foam cells, inflammatory cells, hemosiderin deposition and stromal hemorrhage.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0016085",
+        "name": "Cole-Carpenter syndrome",
+        "description": "An extremely rare form of bone dysplasia characterized by the features of osteogenesis imperfecta such as bone fragility associated with multiple fractures, bone deformities (metaphyseal irregularities and bowing of the long bones) and blue sclera, in association with growth failure, craniosynostosis, hydrocephalus, ocular proptosis, and distinctive facial features (e.g. frontal bossing, midface hypoplasia, and micrognathia).",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0004187",
+        "name": "nodular fasciitis",
+        "description": "A self-limiting, rapidly growing, non-encapsulated benign neoplasm that arises from the soft tissues. It is characterized by the presence of plump spindle-shaped fibroblasts, multinucleated osteoclast-like giant cells, chronic inflammatory infiltrate, red blood cell extravasation, and high mitotic activity.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0006717",
+        "name": "cutaneous fibrous histiocytoma",
+        "description": "A benign, intermediate, or malignant mesenchymal neoplasm composed of fibrohistiocytic cells, spindle fibroblastic cells, and histiocytes, in a storiform pattern.",
+        "entity": "disease"
+      },
+      {
+        "id": "EFO_0007412",
+        "name": "ossifying fibroma",
+        "description": "A bone benign neoplasm that is located_in the mouth and results_in an overgrowth of gingival tissue due to irritation or trauma.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0006085",
+        "name": "angiolipoma",
+        "description": "A lipoma with prominent vascularity. The vascular tissue is more abundant at the periphery of the tumor and contains fibrin thrombi. It occurs more frequently in younger individuals as a painful subcutaneous nodule, often on the arms.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0000962",
+        "name": "spindle cell lipoma",
+        "description": "A benign circumscribed tumor composed of spindled cells, adipocytes, and collagen bundles. There is no evidence of nuclear hyperchromasia or mitotic activity.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0019408",
+        "name": "Astley-Kendall dysplasia",
+        "description": "Astley-Kendall dysplasia is a lethal skeletal dysplasia characterized by short limbed dwarfism, osteogenesis imperfecta, and punctate calcification within cartilage. It has been described in less than ten cases.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0011080",
+        "name": "progressive deafness with stapes fixation",
+        "description": "Stapes fixation (stapedovestibular ankylosis) is a hearing loss condition that appears as a consequence of annular ligament destruction followed by excessive connective tissue production during the healing process. This condition is mainly observed in otosclerosis, but is also found in chronic otitis media with tympanosclerosis, and other rare bone diseases such as Paget's disease and osteogenesis imperfecta (Lobstein disease).",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0100599",
+        "name": "COL1A1-related Ehlers-Danlos syndrome",
+        "description": "Any Ehlers-Danlos syndrome in which the cause of the disease is a variant in the COL1A1 gene. This includes classic and arthrochalasia types as well as combined osteogenesis imperfecta and Ehlers-Danlos syndrome.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0002616",
+        "name": "mesenchymal cell neoplasm",
+        "description": "A benign, intermediate, or malignant neoplasm that arises from the mesenchyma-derived cells of the soft tissue or bone. Representative examples include lipoma, leiomyoma, leiomyosarcoma and osteosarcoma.",
+        "entity": "disease"
+      },
+      {
+        "id": "MONDO_0001406",
+        "name": "peripheral nervous system neoplasm",
+        "description": "A benign or malignant neoplasm arising from a peripheral nerve or the perineural sheaths.",
+        "entity": "disease"
+      },
+      {
+        "_truncated": "(Showing 50 of 130 items)"
+      }
+    ]
+  }
+}

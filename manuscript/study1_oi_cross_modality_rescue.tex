@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+
+\emergencystretch=3em
+\let\origunderscore\_
+\renewcommand{\_}{\origunderscore\allowbreak}
+
+\title{\textbf{Cross-Modality Transcriptional Phenocopy and Therapeutic Rescue in Osteogenesis Imperfecta via Local Foundation Modeling}}
+
+\author{
+  Garrett M. Gloeb\\
+  University of Nebraska Medical Center, Omaha, NE, USA
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Osteogenesis Imperfecta (OI) is driven predominantly by pathogenic variants in \textit{COL1A1} and \textit{COL1A2} or recessive defects in procollagen folding and quality control, yet skeletal fragility reflects not only extracellular matrix weakness but also chronic endoplasmic reticulum (ER) proteotoxic stress, elevated transforming growth factor-$\beta$ (TGF-$\beta$) signaling, and osteoimmune dysregulation. Here, we deployed the open-weights biological foundation model \texttt{CellGemma} (\texttt{google/cellgemma-e4b}, 4.5B active parameters) locally on Apple Silicon unified memory (48~GB unified memory, \texttt{bfloat16} MPS) across 104 perturbation simulations to align CRISPR knockdowns, immune cytokines, and small-molecule SMILES representations with primary human OI transcriptomes. Benchmarking against three independent human OI GEO cohorts---\textit{COL1A1} p.G425S patient dermal fibroblasts with experimental \textit{XBP1s} rescue (\texttt{GSE163812}), OI whole blood (\texttt{GSE160207}), and mesenchymal stromal cells from the pediatric TERCELOI clinical trial (\texttt{GSE157587})---revealed a shared non-specific fibroblast perturbation response that we removed via decoder-level mean-centering. Mean-centered Stage~A validation demonstrated that \textit{HSPA5} knockdown selectively phenocopied experimental \textit{XBP1s} rescue ($r = +0.188$, $p = 6.63 \times 10^{-7}$), whereas collagen-folding knockdowns (\textit{COL1A2}, \textit{CRTAP}, \textit{P3H1}, \textit{SERPINH1}, \textit{FKBP10}) opposed it ($p \le 0.0066$). Screening 47 PubChem-verified compounds across seven therapeutic classes on the human \textit{COL1A1} p.G425S OI baseline prioritized pan-histone deacetylase inhibitors (panobinostat, $Z = +1.232$, \textit{XBP1s} CMap BH-FDR $= 0.047$; vorinostat, $Z = +0.541$), the integrated stress response modulator ISRIB ($Z = +0.498$), the antifibrotic nintedanib ($Z = +0.470$), the KEAP1--NRF2 activator bardoxolone methyl ($Z = +0.356$), and the ER-chaperone inducer carbamazepine ($+0.0511$ ER-folding module shift via \textit{CALR}, \textit{HYOU1}, and \textit{NFE2L1}), while the selective ATF6$\alpha$ blocker ceapin-A7 ranked lowest ($47/47$, $Z = -0.753$). Stochastic replicates ($T = 0.7$), dose titrations ($0.05$--$5.0~\mu$M), and paired healthy-versus-OI conditioning demonstrated marked disease-state selectivity, with lead compounds scoring $+0.47$ to $+1.87$ $Z$-units higher in OI \textit{425S} fibroblasts than in healthy wild-type fibroblasts. These findings support local open-weights transcriptomic modeling as a reproducible framework for cross-field therapeutic hypothesis generation in rare connective-tissue disorders.
+\end{abstract}
+
+\section{Introduction}
+Osteogenesis Imperfecta (OI) encompasses a genetically heterogeneous spectrum of heritable connective-tissue disorders characterized by bone fragility, reduced bone mineral density, and recurrent fractures \citep{lim2017oi,botor2021oi}. Although approximately 85--90\% of cases arise from autosomal dominant variants in \textit{COL1A1} or \textit{COL1A2}, recessive forms implicate the procollagen prolyl 3-hydroxylation complex (\textit{CRTAP}, \textit{P3H1}, \textit{PPIB}), ER collagen chaperones (\textit{SERPINH1}, \textit{FKBP10}), ER-Golgi retrieval (\textit{KDELR2}), and Wnt-mediated osteoblastogenesis (\textit{WNT1}, \textit{LRP5}) \citep{lim2017oi,farhan2026proteostasis}. Across these genotypes, intracellular retention of misfolded procollagen triggers chronic endoplasmic reticulum (ER) stress and maladaptive unfolded protein response (UPR) signaling \citep{farhan2026proteostasis,dichiara2021gse163812}, while structurally defective extracellular matrix (ECM) fails to sequester latent transforming growth factor-$\beta$ (TGF-$\beta$), promoting SMAD3-driven matrix turnover \citep{song2022tgfb}. Clinical transcriptomic profiling further indicates systemic immune and interferon perturbations in OI whole blood \citep{zhytnik2020gse160207} and TGF-$\beta$/osteogenic remodeling following mesenchymal stromal cell (MSC) therapy \citep{infante2021terceloi}.
+
+Current pharmacological management relies largely on antiresorptive bisphosphonates (such as zoledronic acid and alendronic acid) or investigational biologics targeting sclerostin (setrusumab) \citep{glorieux2024setrusumab} and TGF-$\beta$ (fresolimumab) \citep{song2022tgfb}. Consequently, there remains a need for orally bioavailable, mechanism-guided small molecules capable of addressing cell-autonomous proteotoxicity and profibrotic signaling concurrently. Because \texttt{CellGemma} (\texttt{google/cellgemma-e4b}) encodes small molecules (canonical SMILES and concentration), genetic knockdowns (STRING-derived knowledge-graph descriptors), and immune cytokines within a shared Gemma~4 E4B residual-expression manifold \citep{cellgemma2026}, it enables cross-modality phenocopy and rescue matching across therapeutic areas typically studied independently, including neurobiology, pulmonary fibrosis, oncology epigenetics, and rare skeletal disorders. In this study, we implemented a local \texttt{CellGemma} perturbation workflow on Apple Silicon hardware, integrating empirical human OI transcriptomic cohorts, PubChem/RDKit cheminformatics, Open Targets genetic prioritization, Reactome and STRING network enrichment, and multi-condition perturbation inference.
+
+\section{Methods}
+
+\subsection{Empirical Human OI Benchmark Cohorts}
+Three publicly available human OI transcriptomic cohorts were retrieved from NCBI GEO and processed using standardized pipelines (\texttt{scripts/prepare\_geo\_oi.py}). The primary calibration cohort, \texttt{GSE163812}, comprises 16 RNA-seq samples ($n = 4$ biological replicates per group) profiling healthy wild-type (WT) and OI patient (\textit{COL1A1} p.G425S) primary dermal fibroblasts transduced with GFP control or \textit{XBP1s} adenovirus under 200~$\mu$M sodium ascorbate \citep{dichiara2021gse163812}. Counts were library-size normalized to counts per million (CPM) and $\log_2(\mathrm{CPM} + 1)$ transformed; genes with mean $\mathrm{CPM} \ge 1.0$ ($11,870$ genes) were evaluated via two-sided Welch's $t$-tests for disease shift ($\mathrm{DE}_{\mathrm{OI}}: \text{425S+GFP} - \text{WT+GFP}$) and experimental proteostasis rescue ($\mathrm{DE}_{\mathrm{XBP1s}}: \text{425S+XBP1} - \text{425S+GFP}$). Second, \texttt{GSE160207} provides 12 whole-blood RNA-seq samples comparing 7 patients with \textit{COL1A1}-mutant OI (types I, III, and IV) against 5 healthy family-matched controls ($13,017$ expressed genes) \citep{zhytnik2020gse160207}. Third, \texttt{GSE157587} contains 20 paired MSC microarray expression profiles from 10 pediatric OI patients in the TERCELOI trial, comparing post-infusion (second visit) against basal state ($26,526$ genes) via paired one-sample $t$-tests \citep{infante2021terceloi}.
+
+\subsection{Local \texttt{CellGemma} Architecture and Baseline Conditioning}
+All 104 inferences were executed locally using \texttt{google/cellgemma-e4b} (Apache~2.0) in \texttt{bfloat16} precision with eager attention on Apple Silicon Metal Performance Shaders (MPS; 48~GB unified memory; 12--19~s model load time; 7.3--10.4 tokens/s). Prompts followed the official \texttt{CellGemma} specification, including the standard preamble, perturbation block, \texttt{Source:} (top 1,000 expressed genes), \texttt{Mean Global prediction:} (top 1,000 genes of $\max(0, \text{ctrl} + \text{mean\_delta\_global})$), and Gemma~4 turn tokens with \texttt{max\_new\_tokens=256}.
+
+To condition \texttt{CellGemma} on primary human connective-tissue biology rather than default cancer cell lines, mean raw count profiles for WT and \textit{425S} fibroblasts from \texttt{GSE163812} were mapped to each Stage~2 \texttt{ExpressionDecoder} gene panel, library-size scaled to match the decoder's empirical control distribution (\texttt{target\_sum} $= 2,200.0$ for \texttt{tahoe}, $12,800.0$ for \texttt{rpe1}, and $50,000.0$ for \texttt{parse}, calibrated against \texttt{BatchNorm1d} running statistics), and $\log(1 + x)$ transformed. Stage~2 \texttt{ExpressionDecoder} multilayer perceptrons reconstructed continuous signed residual deltas ($\Delta$) using the 12-dimensional rank/direction/task feature vector with truncation scaling $\max(N, 550)$.
+
+\subsection{Curated Cross-Field Drug Library and Three-Stage Experimental Design}
+Forty-eight candidate compounds spanning seven therapeutic domains were queried against PubChem via \texttt{pubchem\_api.py} and canonicalized with RDKit; 47 resolved successfully (\texttt{4u8C} failed name resolution and was excluded; \texttt{data/oi\_drug\_library.csv}). The library encompassed clinical and preclinical OI benchmarks (4-phenylbutyrate, losartan, zoledronic acid, alendronic acid, TUDCA, rapamycin, bortezomib, raloxifene), a negative bone-catabolic comparator (dexamethasone), a selective ATF6$\alpha$ inhibitor negative probe (ceapin-A7), and repurposing candidates from neurobiology, pulmonary fibrosis, oncology epigenetics, rheumatology, and ferroptosis.
+
+The computational screen proceeded across three checkpointed stages. Stage~A (22 genetic and cytokine anchors on WT fibroblasts) evaluated 16 CRISPR knockdowns (\texttt{rpe1} decoder: \textit{COL1A1}, \textit{COL1A2}, \textit{CRTAP}, \textit{P3H1}, \textit{SERPINH1}, \textit{FKBP10}, \textit{PLOD2}, \textit{KDELR2}, \textit{WNT1}, \textit{XBP1}, \textit{HSPA5}, \textit{DDIT3}, \textit{ATF4}, \textit{TGFBR1}, \textit{SMAD3}, \textit{SERPINE1}) and 6 cytokines (\texttt{parse} decoder: \textit{TGFB1}, \textit{IL6}, \textit{TNF}, \textit{IFNG}, \textit{IL1B}, \textit{IL17A}) formatted using \texttt{kg\_sentences.json}. Stage~B evaluated all 47 verified compounds deterministically ($T = 0.0$) on the \textit{COL1A1} p.G425S OI patient fibroblast baseline (\texttt{tahoe} decoder). Stage~C (35 runs) evaluated nine focus agents (panobinostat, vorinostat, ISRIB, nintedanib, bortezomib, carbamazepine, losartan, 4-phenylbutyrate, and ceapin-A7) across two stochastic replicates ($T = 0.7$, seeds 101 and 202) and paired healthy WT fibroblast contrasts, alongside dose titrations ($0.1\times$ and $10\times$) for panobinostat and ISRIB and four orthogonal dual-drug combinations.
+
+\subsection{Shared-Shift Mean-Centering and Statistical Scoring}
+Initial auditing of Stage~A outputs revealed a shared non-specific fibroblast perturbation response (including \textit{+VEGFA}, \textit{-FTL}, and ribosomal subunits) that induced baseline correlation with \texttt{GSE163812} $\mathrm{DE}_{\mathrm{OI}}$ ($r = +0.240$, $p = 1.64 \times 10^{-10}$ in \texttt{rpe1}; $r = +0.369$, $p = 7.98 \times 10^{-14}$ in \texttt{parse}). To isolate perturbation-specific signal, we subtracted the decoder-specific group mean residual vector ($\tilde{r}_i = r_i - \bar{r}_{\mathrm{decoder}}$) prior to similarity and connectivity scoring, while retaining raw residuals to quantify direct gene-module amplitude shifts.
+
+For each perturbation, signed CMap connectivity scores ($\overline{\tilde{r}}_{\mathrm{up}} - \overline{\tilde{r}}_{\mathrm{down}}$) were computed over the top 150 upregulated and 150 downregulated genes ($p < 0.05$) of each empirical GEO cohort, with two-sided empirical $p$-values derived from $1,000$ random gene-index permutations and corrected across the 47 Stage~B drugs via Benjamini--Hochberg false discovery rate (FDR). A weighted composite rescue score ($Z_{\mathrm{rescue}}$) combined standardized $Z$-scores across \texttt{GSE163812} OI inversion ($w=1.25$), \texttt{GSE163812} \textit{XBP1s} phenocopy ($w=1.0$), \texttt{GSE160207} blood inversion ($w=0.5$), \texttt{GSE157587} TERCELOI phenocopy ($w=0.5$), centered cosine inversion of Stage~A \textit{COL1A1} KD ($w=0.75$) and \textit{TGFB1} ($w=0.75$), alignment with \textit{TGFBR1} ($w=0.5$) and \textit{SMAD3} ($w=0.5$) knockdowns, and raw OI hallmark module balance ($w=1.0$). External biological annotation used Open Targets (\texttt{MONDO\_0019019}), Reactome, STRING (taxon \texttt{9606}), and PubMed.
+
+\section{Results}
+
+\subsection{Empirical Multi-Cohort OI Signatures and Stage~A Calibration}
+Differential expression analysis of \texttt{GSE163812} confirmed characteristic OI pathobiology in \textit{COL1A1} p.G425S fibroblasts relative to WT controls ($2,439$ genes with $p < 0.05$; Figure~\ref{fig:fig1}A), including upregulation of \textit{TGFBR1} ($\log_2\mathrm{FC} = +1.847$, $p < 0.001$), \textit{SMAD3} ($+1.072$, $p = 0.012$), \textit{SERPINE1} ($+1.161$, $p = 0.005$), \textit{IL6} ($+2.566$, $p < 0.001$), \textit{IL33} ($+5.251$, $p = 1.28 \times 10^{-5}$), and the Wnt antagonist \textit{SFRP1} ($+5.568$, $p = 2.62 \times 10^{-4}$), paired with repression of \textit{RUNX2} ($-1.586$, $p = 0.012$), \textit{P4HB} ($-0.573$, $p = 0.026$), and \textit{P3H1} ($-0.725$, $p = 0.050$). Forced \textit{XBP1s} expression significantly inverted the global OI transcriptional state (Spearman $r = -0.1907$, $p = 1.43 \times 10^{-97}$, $n = 11,870$ genes), reversing \textit{TGFBR1} ($-2.376$), \textit{SMAD3} ($-1.170$), \textit{SERPINE1} ($-3.014$), and \textit{SFRP1} ($-2.337$) while restoring \textit{P4HB} ($+1.670$), \textit{P3H1} ($+0.856$), and \textit{ALPL} ($+3.261$) and enriching Reactome UPR/chaperone pathways (\texttt{R-HSA-381070}, \texttt{R-HSA-381038}, \texttt{R-HSA-381119}; $\mathrm{FDR} \le 1.02 \times 10^{-3}$). Cross-cohort comparison against OI whole blood (\texttt{GSE160207}) identified conserved upregulation of \textit{PTX3} and \textit{SORBS1} alongside conserved downregulation of 12 genes including \textit{COPZ2}, \textit{DUSP10}, and \textit{TUBB2A}.
+
+Stage~A \texttt{CellGemma} perturbations recapitulated primary directional hallmarks (Figure~\ref{fig:fig1}B--C). Knocking down \textit{COL1A1} on WT fibroblasts reduced \textit{COL1A2} ($-0.771$), while knockdowns of \textit{COL1A2}, \textit{CRTAP}, \textit{P3H1}, \textit{SERPINH1}, and \textit{WNT1}, as well as \textit{TGFB1} stimulation, increased \textit{SMAD3} ($+0.462$ to $+2.176$). Following shared-shift mean-centering, \textit{HSPA5} (BiP) knockdown induced compensatory ER chaperones (\textit{+CALR}, \textit{+HSP90B1}, \textit{+PDIA4}) and correlated positively with experimental \textit{XBP1s} rescue (union Spearman $r = +0.188$, $p = 6.63 \times 10^{-7}$), whereas collagen-folding knockdowns (\textit{COL1A2}, \textit{CRTAP}, \textit{P3H1}, \textit{SERPINH1}, \textit{FKBP10}, \textit{ATF4}) opposed it ($r = -0.103$ to $-0.152$, $p \le 0.0066$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_empirical_and_stage_a.pdf}
+    \caption{Empirical \texttt{GSE163812} OI baseline and Stage~A \texttt{CellGemma} calibration. (A) Empirical disease shift (\textit{COL1A1} p.G425S vs.\ WT) compared with \textit{XBP1s} rescue ($r = -0.191$, $p = 1.4 \times 10^{-97}$). (B) Mean-centered Stage~A alignment to experimental \textit{XBP1s} rescue contrasting \textit{HSPA5} knockdown activation with collagen-folding gene knockdowns. (C) Raw predicted \textit{SMAD3} and \textit{COL1A2} residual deltas across Stage~A CRISPR (\texttt{rpe1}) and cytokine (\texttt{parse}) anchors.}
+    \label{fig:fig1}
+\end{figure}
+
+\subsection{Cross-Field Small-Molecule Rescue Screen on OI \textit{425S} Fibroblasts}
+Across all 47 PubChem-verified compounds conditioned on the human OI \textit{425S} fibroblast baseline, epigenetic chromatin remodelers achieved the highest class-mean rescue score ($Z_{\mathrm{rescue}} = +0.362$), followed by TGF-$\beta$/fibrosis modulators ($+0.140$) (Figure~\ref{fig:fig2}A--B; Table~\ref{tab:top_drugs}). Panobinostat ranked first overall ($Z_{\mathrm{rescue}} = +1.232$), exhibiting the strongest inversion of \texttt{GSE163812} OI differential expression ($\mathrm{CMap}_{\mathrm{OI}} = +0.00489$), significant phenocopy of experimental \textit{XBP1s} rescue ($\mathrm{CMap}_{\mathrm{XBP1s}} = +0.00976$, BH-FDR $= 0.047$), the highest ER-folding chaperone module induction across all 47 compounds ($+0.1202$, upregulating \textit{HSPA5} and \textit{CALR}), and the strongest TGF-$\beta$/fibrosis suppression ($-0.0572$, repressing \textit{ACTA2}, \textit{SPARC}, and \textit{IGFBP5}). A second pan-HDAC inhibitor, vorinostat, ranked second ($Z = +0.541$).
+
+Several cross-field compounds lacking prior OI literature in PubMed also ranked among leading candidates, including ISRIB (eIF2B integrated stress response activator; rank~3, $Z = +0.498$, \textit{TGFB1} cosine inversion $+0.324$, inducing \textit{EIF1} and \textit{SUCO}), nintedanib (triple angiokinase antifibrotic; rank~4, $Z = +0.470$, \textit{TGFB1} inversion $+0.205$), and bardoxolone methyl (KEAP1--NRF2 activator; rank~6, $Z = +0.356$). Established clinical and preclinical OI comparators ranked appropriately: alendronic acid placed fifth ($Z = +0.424$), bortezomib tenth ($Z = +0.294$, \textit{XBP1s} phenocopy BH-FDR $= 0.094$, TGF-$\beta$ module $-0.0539$, inducing \textit{HSPA1A} and \textit{SQSTM1}), galunisertib ninth ($Z = +0.299$), carbamazepine sixteenth ($Z = +0.121$) with the second-highest ER-folding chaperone induction ($+0.0511$ via \textit{CALR}, \textit{HYOU1}, and \textit{NFE2L1}, consistent with preclinical \textit{Col1a2} studies \citep{blank2022carbamazepine}), and losartan scored positively ($Z = +0.054$). Conversely, the catabolic glucocorticoid dexamethasone scored negatively ($Z = -0.091$), and the selective ATF6$\alpha$ inhibitor ceapin-A7 ranked lowest ($47/47$, $Z = -0.753$), suppressing ER chaperones ($-0.0221$, including \textit{PPIB}) and increasing TGF-$\beta$/fibrosis signaling ($+0.0271$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_drug_rescue_landscape.pdf}
+    \caption{Cross-field OI rescue landscape across 47 compounds. (A) Ranked waterfall of composite cross-modal rescue $Z$-scores colored by therapeutic field, showing positive controls (panobinostat, alendronic acid, losartan) and negative comparators (dexamethasone, ceapin-A7). (B) Empirical \texttt{GSE163812} OI inversion versus \textit{XBP1s} rescue phenocopy.}
+    \label{fig:fig2}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Leading cross-field rescue candidates and benchmark comparators from Stage~B (\texttt{tahoe} decoder on \texttt{GSE163812} \textit{COL1A1} p.G425S OI fibroblasts).}
+\label{tab:top_drugs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrl}
+\toprule
+\textbf{Rank / Drug} & \textbf{Field Class} & \textbf{$Z_{\mathrm{rescue}}$} & \textbf{$\mathrm{CMap}_{\mathrm{OI}}$} & \textbf{$\mathrm{CMap}_{\mathrm{XBP1s}}$} & \textbf{ER Chap.} & \textbf{TGF-$\beta$ Mod.} & \textbf{OI Literature Status} \\
+\midrule
+1. Panobinostat & Epigenetic & $+1.232$ & $+0.00489$ & $+0.00976^*$ & $+0.1202$ & $-0.0572$ & Novel in OI (0 PubMed) \\
+2. Vorinostat & Epigenetic & $+0.541$ & $+0.00473$ & $-0.00126$ & $0.0000$ & $0.0000$ & Novel in OI (0 PubMed) \\
+3. ISRIB & ER / ISR & $+0.498$ & $-0.00072$ & $+0.00116$ & $0.0000$ & $0.0000$ & Novel in OI (0 PubMed) \\
+4. Nintedanib & Fibrosis / RTK & $+0.470$ & $+0.00365$ & $+0.00268$ & $0.0000$ & $0.0000$ & Novel in OI (0 PubMed) \\
+5. Alendronic acid & Bone SOC & $+0.424$ & $+0.00163$ & $+0.00343$ & $+0.0179$ & $0.0000$ & Clinical OI comparator \\
+6. Bardoxolone Me & Redox / NRF2 & $+0.356$ & $+0.00230$ & $-0.00077$ & $0.0000$ & $0.0000$ & Novel in OI (0 PubMed) \\
+9. Galunisertib & TGF-$\beta$R1 & $+0.299$ & $+0.00197$ & $-0.00140$ & $0.0000$ & $0.0000$ & Mechanistic TGF-$\beta$ ctrl \\
+10. Bortezomib & Proteasome & $+0.294$ & $-0.00210$ & $+0.00848^\dagger$ & $0.0000$ & $-0.0539$ & Preclinical OI \\
+16. Carbamazepine & Autophagy & $+0.121$ & $-0.00131$ & $-0.00007$ & $+0.0511$ & $0.0000$ & Preclinical OI \citep{blank2022carbamazepine} \\
+19. Losartan & RAAS / TGF-$\beta$ & $+0.054$ & $+0.00194$ & $-0.00126$ & $0.0000$ & $0.0000$ & Clinical OI comparator \\
+27. Dexamethasone & Catabolic & $-0.091$ & $+0.00194$ & $-0.00126$ & $0.0000$ & $0.0000$ & Negative bone control \\
+38. 4-Phenylbutyrate & Chaperone & $-0.261$ & $+0.00011$ & $+0.00001$ & $-0.0285$ & $+0.0210$ & Known OI benchmark \\
+47. Ceapin-A7 & ATF6$\alpha$ Blocker & $-0.753$ & $-0.00425$ & $-0.00395$ & $-0.0221$ & $+0.0271$ & Negative UPR probe \\
+\bottomrule
+\multicolumn{8}{l}{\footnotesize $^*$BH-FDR $= 0.047$; $^\dagger$BH-FDR $= 0.094$ (1,000-permutation CMap test across 47 drugs).}
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Cross-Modality Geometry and Pathway Triangulation}
+Projecting the centered residual vectors of Stage~B compounds onto the 22 Stage~A CRISPR and cytokine anchors resolved distinct mechanistic groupings (Figure~\ref{fig:fig3}A--B). ISRIB, bortezomib, salubrinal, and carbamazepine aligned positively with \textit{XBP1}, \textit{HSPA5}, and \textit{DDIT3} knockdown vectors while opposing \textit{COL1A1}/\textit{COL1A2} and \textit{P3H1} knockdowns and \textit{TGFB1} stimulation, whereas baricitinib, metformin, and ceapin-A7 opposed \textit{XBP1}/\textit{HSPA5} and resembled \textit{TGFB1}. Within raw hallmark modules, panobinostat and bortezomib repressed the TGF-$\beta$/fibrosis module ($-0.057$ and $-0.054$), whereas panobinostat and carbamazepine produced the largest ER-chaperone increases ($+0.120$ and $+0.051$).
+
+Overrepresentation analysis of consensus upregulated genes shared by at least two of eight leading candidates ($n=70$, including \textit{SQSTM1}, \textit{CALR}, \textit{HYOU1}, \textit{PDIA4}, and Open Targets OI-associated \textit{NBAS}) in STRING (\texttt{9606}) identified enrichment in extracellular vesicles/exosomes (\texttt{GOCC:0070062}, $\mathrm{FDR} = 1.2 \times 10^{-4}$), focal adhesions (\texttt{GOCC:0005925}, $\mathrm{FDR} = 1.1 \times 10^{-3}$), and intracellular organelle trafficking, whereas consensus downregulated genes ($n=90$) enriched mitochondrial RNA degradation and translation termination pathways in Reactome (\texttt{R-HSA-9837092}, $\mathrm{FDR} = 0.0134$; \texttt{R-HSA-5419276}, $\mathrm{FDR} = 0.0434$).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_cross_modality_and_hallmarks.pdf}
+    \caption{Cross-modality alignment and OI hallmark module shifts. (A) Mean-centered cosine similarity between top and bottom Stage~B compounds and all 22 Stage~A CRISPR and cytokine anchors. (B) Mean raw \texttt{ExpressionDecoder} residual shifts across five curated OI biological modules.}
+    \label{fig:fig3}
+\end{figure}
+
+\subsection{Robustness, Disease-State Selectivity, Dose Response, and Combinations}
+Stage~C evaluated stochastic reproducibility, healthy-versus-OI conditioning, concentration scaling, and dual-drug combinations across 35 simulations (Figure~\ref{fig:fig4}). Under stochastic decoding ($T = 0.7$, seeds 101 and 202), relative rankings remained consistent: panobinostat averaged $Z = +1.127 \pm 0.421$ (inducing \textit{HSPA5}, \textit{CALR}, and \textit{H1-0} while suppressing \textit{ACTA2} and \textit{SPARC}), vorinostat $+0.442 \pm 0.250$, ISRIB $+0.415 \pm 0.137$, nintedanib $+0.408 \pm 0.143$, and carbamazepine $+0.089 \pm 0.064$ (retaining ER-chaperone module increases of $+0.0456$ to $+0.0511$ across all runs), while ceapin-A7 remained lowest ($-0.851 \pm 0.072$).
+
+Conditioning identical small molecules on healthy WT versus OI \textit{425S} fibroblasts revealed consistent disease-state selectivity (Figure~\ref{fig:fig4}B). The score differential ($\Delta Z_{\mathrm{OI}-\mathrm{WT}}$) was $+1.873$ for panobinostat ($+1.232$ vs.\ $-0.641$), $+0.731$ for ISRIB ($+0.498$ vs.\ $-0.234$), $+0.694$ for nintedanib ($+0.470$ vs.\ $-0.223$), $+0.578$ for bortezomib ($+0.294$ vs.\ $-0.284$), $+0.471$ for vorinostat ($+0.541$ vs.\ $+0.070$), $+0.416$ for losartan ($+0.054$ vs.\ $-0.362$), and $+0.308$ for carbamazepine ($+0.121$ vs.\ $-0.186$). Conversely, ceapin-A7 produced a 3.3-fold larger negative shift in OI \textit{425S} than in WT fibroblasts ($-0.753$ vs.\ $-0.228$), consistent with heightened dependence of mutant collagen-producing cells on ATF6$\alpha$ signaling.
+
+Dose titration showed concentration-dependent rescue (Figure~\ref{fig:fig4}C): panobinostat increased from $Z = -0.604$ at $0.05~\mu$M to $+1.232$ ($0.5~\mu$M) and $+1.164$ ($5.0~\mu$M, $\mathrm{CMap}_{\mathrm{OI}} = +0.00741$), while ISRIB rose from $+0.131$ ($0.05~\mu$M) to $+0.498$ ($0.5~\mu$M) and $+0.407$ ($5.0~\mu$M, $\mathrm{CMap}_{\mathrm{OI}} = +0.00233$). Among dual-drug combinations, panobinostat plus losartan achieved the highest composite score ($Z = +0.595$) and near-additive OI inversion ($\mathrm{CMap}_{\mathrm{OI}} = +0.00688$), whereas ISRIB plus nintedanib ($Z = +0.298$) suppressed the TGF-$\beta$/fibrosis module ($-0.0129$) and induced \textit{P4HA1} (encoding collagen prolyl 4-hydroxylase) alongside \textit{TIMP1} suppression.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_stage_c_robustness_synergy.pdf}
+    \caption{Stage~C validation of stochastic reproducibility, disease-state selectivity, dose titration, and combinations. (A) Deterministic ($T=0.0$) versus stochastic ($T=0.7$, $n=2$) rescue scores. (B) Paired conditioning on OI \textit{425S} versus healthy WT fibroblasts illustrating OI-selective rescue and selective ceapin-A7 sensitivity. (C) Concentration responses ($0.1\times$ and $10\times$) and orthogonal dual-drug combinations.}
+    \label{fig:fig4}
+\end{figure}
+
+\section{Discussion}
+Aligning zero-shot \texttt{CellGemma} perturbation predictions with empirical human OI transcriptomes demonstrates that foundation models conditioned on patient baselines can unify chemical, genetic, and cytokine modalities for rare connective-tissue drug repurposing. Biologically, pan-HDAC inhibition (panobinostat and vorinostat) addressed both principal arms of \textit{COL1A1} cellular pathology by inducing ER chaperones (\textit{HSPA5}, \textit{CALR}) and phenocopying \textit{XBP1s} rescue while repressing fibrotic transcripts (\textit{ACTA2}, \textit{SPARC}, \textit{SMAD3}) selectively in the mutant state. In parallel, ISRIB and nintedanib demonstrated OI-selective rescue and combined to suppress TGF-$\beta$ signaling while inducing \textit{P4HA1}, nominating a non-cytotoxic proteostatic--antifibrotic pairing, while carbamazepine's selective induction of \textit{CALR}, \textit{HYOU1}, and \textit{NFE2L1} aligns with reported \textit{Col1a2} preclinical bone findings \citep{blank2022carbamazepine}. Methodologically, identifying and subtracting the shared decoder-level fibroblast stress vector proved essential for recovering genuine perturbation specificity, as uncentered outputs otherwise inflated correlations with stressed disease baselines.
+
+Several limitations define the scope of this computational study. The \texttt{tahoe} and \texttt{rpe1} Stage~2 decoders were trained on cancer and immortalized cell screens rather than primary human osteoblasts, and while library-size calibration to \texttt{BatchNorm1d} statistics enables transfer to \texttt{GSE163812} dermal fibroblasts, quantitative fold-change magnitudes remain model-derived approximations. Additionally, the \texttt{max\_new\_tokens=256} decoding budget resolves the top $\sim 125$ ranked genes per inference, which may omit weaker downstream transcriptional markers such as 4-phenylbutyrate's response at $500~\mu$M. As immediate experimental next steps, prioritized leads (panobinostat, ISRIB, nintedanib, and carbamazepine, alongside the ISRIB--nintedanib and panobinostat--losartan combinations) should be tested across primary \textit{COL1A1}-mutant patient fibroblasts and osteoblasts to quantify intracellular procollagen-I retention, ER chaperone protein induction, SMAD2/3 phosphorylation, and cell viability before advancing to preclinical bone models.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

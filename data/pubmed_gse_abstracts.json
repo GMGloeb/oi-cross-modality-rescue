@@ -1,0 +1,75 @@
+[
+  {
+    "pmid": "30305426",
+    "title": "XBP1s activation can globally remodel N-glycan structure distribution patterns.",
+    "authors": [
+      "Wong MY",
+      "Chen K",
+      "Antonopoulos A",
+      "Kasper BT",
+      "Dewal MB",
+      "Taylor RJ",
+      "Whittaker CA",
+      "Hein PP",
+      "Dell A",
+      "Genereux JC",
+      "Haslam SM",
+      "Mahal LK",
+      "Shoulders MD"
+    ],
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "pubdate": "2018 Oct 23",
+    "doi": "10.1073/pnas.1805425115",
+    "abstract": "Classically, the unfolded protein response (UPR) safeguards secretory pathway proteostasis. The most ancient arm of the UPR, the IRE1-activated spliced X-box binding protein 1 (XBP1s)-mediated response, has roles in secretory pathway maturation beyond resolving proteostatic stress. Understanding the consequences of XBP1s activation for cellular processes is critical for elucidating mechanistic connections between XBP1s and development, immunity, and disease. Here, we show that a key functional output of XBP1s activation is a cell type-dependent shift in the distribution of N-glycan structures on endogenous membrane and secreted proteomes. For example, XBP1s activity decreased levels of sialylation and bisecting GlcNAc in the HEK293 membrane proteome and secretome, while substantially increasing the population of oligomannose N-glycans only in the secretome. In HeLa cell membranes, stress-independent XBP1s activation increased the population of high-mannose and tetraantennary N-glycans, and also enhanced core fucosylation. mRNA profiling experiments suggest that XBP1s-mediated remodeling of the N-glycome is, at least in part, a consequence of coordinated transcriptional resculpting of N-glycan maturation pathways by XBP1s. The discovery of XBP1s-induced N-glycan structural remodeling on a glycome-wide scale suggests that XBP1s can act as a master regulator of N-glycan maturation. Moreover, because the sugars on cell-surface proteins or on proteins secreted from an XBP1s-activated cell can be molecularly distinct from those of an unactivated cell, these findings reveal a potential new mechanism for translating intracellular stress signaling into altered interactions with the extracellular environment."
+  },
+  {
+    "pmid": "35180219",
+    "title": "The endoplasmic reticulum proteostasis network profoundly shapes the protein sequence space accessible to HIV envelope.",
+    "authors": [
+      "Yoon J",
+      "Nekongo EE",
+      "Patrick JE",
+      "Hui T",
+      "Phillips AM",
+      "Ponomarenko AI",
+      "Hendel SJ",
+      "Sebastian RM",
+      "Zhang YM",
+      "Butty VL",
+      "Ogbunugafor CB",
+      "Lin YS",
+      "Shoulders MD"
+    ],
+    "journal": "PLoS biology",
+    "pubdate": "2022 Feb",
+    "doi": "10.1371/journal.pbio.3001569",
+    "abstract": "The sequence space accessible to evolving proteins can be enhanced by cellular chaperones that assist biophysically defective clients in navigating complex folding landscapes. It is also possible, at least in theory, for proteostasis mechanisms that promote strict quality control to greatly constrain accessible protein sequence space. Unfortunately, most efforts to understand how proteostasis mechanisms influence evolution rely on artificial inhibition or genetic knockdown of specific chaperones. The few experiments that perturb quality control pathways also generally modulate the levels of only individual quality control factors. Here, we use chemical genetic strategies to tune proteostasis networks via natural stress response pathways that regulate the levels of entire suites of chaperones and quality control mechanisms. Specifically, we upregulate the unfolded protein response (UPR) to test the hypothesis that the host endoplasmic reticulum (ER) proteostasis network shapes the sequence space accessible to human immunodeficiency virus-1 (HIV-1) envelope (Env) protein. Elucidating factors that enhance or constrain Env sequence space is critical because Env evolves extremely rapidly, yielding HIV strains with antibody- and drug-escape mutations. We find that UPR-mediated upregulation of ER proteostasis factors, particularly those controlled by the IRE1-XBP1s UPR arm, globally reduces Env mutational tolerance. Conserved, functionally important Env regions exhibit the largest decreases in mutational tolerance upon XBP1s induction. Our data indicate that this phenomenon likely reflects strict quality control endowed by XBP1s-mediated remodeling of the ER proteostasis environment. Intriguingly, and in contrast, specific regions of Env, including regions targeted by broadly neutralizing antibodies, display enhanced mutational tolerance when XBP1s is induced, hinting at a role for host proteostasis network hijacking in potentiating antibody escape. These observations reveal a key function for proteostasis networks in decreasing instead of expanding the sequence space accessible to client proteins, while also demonstrating that the host ER proteostasis network profoundly shapes the mutational tolerance of Env in ways that could have important consequences for HIV adaptation."
+  },
+  {
+    "pmid": "33228694",
+    "title": "RNA sequencing analysis reveals increased expression of interferon signaling genes and dysregulation of bone metabolism affecting pathways in the whole blood of patients with osteogenesis imperfecta.",
+    "authors": [
+      "Zhytnik L",
+      "Maasalu K",
+      "Reimann E",
+      "M\u00e4rtson A",
+      "K\u00f5ks S"
+    ],
+    "journal": "BMC medical genomics",
+    "pubdate": "2020 Nov 23",
+    "doi": "10.1186/s12920-020-00825-7",
+    "abstract": "BACKGROUND: Osteogenesis imperfecta (OI) is a rare genetic disorder in which the patients suffer from numerous fractures, skeletal deformities and bluish sclera. The disorder ranges from a mild form to severe and lethal cases. The main objective of this pilot study was to compare the blood transcriptional landscape of OI patients with COL1A1 pathogenic variants and their healthy relatives, in order to find out different gene expression and dysregulated molecular pathways in OI.\nMETHODS: We performed RNA sequencing analysis of whole blood in seven individuals affected with different OI severity and their five unaffected relatives from the three families. The data was analyzed using edgeR package of R Bioconductor. Functional profiling and pathway analysis of the identified differently expressed genes was performed with g:GOSt and MinePath web-based tools.\nRESULTS: We identified 114 differently expressed genes. The expression of 79 genes was up-regulated, while 35 genes were down-regulated. The functional analysis identified a presence of dysregulated interferon signaling pathways (IFI27, IFITM3, RSAD12, GBP7). Additionally, the expressions of the genes related to extracellular matrix organization, Wnt signaling, vitamin D metabolism and MAPK-ERK 1/2 pathways were also altered.\nCONCLUSIONS: The current pilot study successfully captured the differential expression of inflammation and bone metabolism pathways in OI patients. This work can contribute to future research of transcriptional bloodomics in OI. Transcriptional bloodomics has a strong potential to become a major contributor to the understanding of OI pathological mechanisms, the discovery of phenotype modifying factors, and the identification of new therapeutic targets. However, further studies in bigger cohorts of OI patients are needed to confirm the findings of the current work."
+  },
+  {
+    "pmid": "42643736",
+    "title": "Adaptive-to-maladaptive IRE1\u03b1 signaling as a driver of amyloidogenic APP processing in Alzheimer's disease.",
+    "authors": [
+      "Wang D",
+      "Yin Q"
+    ],
+    "journal": "Frontiers in molecular biosciences",
+    "pubdate": "2026",
+    "doi": "10.3389/fmolb.2026.1903849",
+    "abstract": "Alzheimer's disease (AD) is increasingly recognized as a disorder of proteostatic failure characterized by progressive disruption of neuronal protein quality control, culminating in amyloid-\u03b2 (A\u03b2) accumulation and synaptic dysfunction. Chronic activation of the endoplasmic reticulum (ER) stress response represents one of the earliest molecular alterations detected in vulnerable brain regions and correlates with Braak progression before overt plaque deposition. Inositol-requiring enzyme 1 alpha (IRE1\u03b1), the most evolutionarily conserved sensor of the unfolded protein response (UPR), functions as a signaling rheostat within this network through its divergent downstream outputs. Under moderate proteotoxic stress, adaptive IRE1\u03b1- X-box binding protein 1 (XBP1) signaling supports ER proteostasis, preserves amyloid precursor protein (APP) quality control, and favors non-amyloidogenic \u03b1-secretase processing. Persistent ER stress, however, drives sustained IRE1\u03b1 hyperactivation and engages regulated IRE1\u03b1-dependent decay (RIDD), which destabilizes microRNA (miRNA) networks that normally constrain beta-site APP-cleaving enzyme 1 (BACE1) expression, thereby favoring amyloidogenic APP processing. Accumulating evidence suggests that aging progressively compromises ER proteostatic capacity, thereby redirecting IRE1\u03b1 signaling away from adaptive XBP1s-mediated responses toward a predominantly RIDD-driven state. This shift may reinforce a self-sustaining cycle in which accumulating A\u03b2 further amplifies ER stress signaling. Here, we examine how dynamic changes in IRE1\u03b1 signaling bias contribute to amyloidogenic progression in AD and consider whether selective modulation of adaptive versus maladaptive IRE1\u03b1 outputs may offer stage-dependent therapeutic benefit."
+  }
+]
